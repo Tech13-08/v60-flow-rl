@@ -1,0 +1,27 @@
+[project]
+name = "v60-flow-rl"
+version = "0.1.0"
+description = "A V60 pour-over simulation and Gymnasium reinforcement-learning environment"
+readme = "README.md"
+authors = [
+    { name = "Tech13-08" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "gymnasium>=1.4.0",
+    "numpy>=2.5.5",
+    "pygame>=2.6.1",
+]
+
+[project.scripts]
+v60-flow-rl = "v60_flow_rl:main"
+
+[build-system]
+requires = ["uv_build>=0.10.0,<0.11.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
