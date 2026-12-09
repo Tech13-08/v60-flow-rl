@@ -38,5 +38,7 @@ class RewardConfig:
     w_clog: float = 0.02
     clog_norm_max: float = 7.0       # max (R-R0)/R0 given R_max_frac=8
     R_done: float = 20.0
+    tpoopearly: float = 180.0            
+    wpooplarly: float = 0.3
     R_timeout: float = 50.0
     abort_margin: float = 10.0

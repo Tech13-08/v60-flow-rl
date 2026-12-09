@@ -248,7 +248,7 @@ class FlowBrewEnv(gym.Env):
             n_rem = self.N - self.k + 1
             reward = -(r.R_timeout + self._rem[self.k - 1] + n_rem * self._pen_max + r.abort_margin)
         elif self._complete():
-            outcome, reward = "success", reward + r.R_done
+                        outcome, reward = "success", reward + r.R_done - r.wpooplarly * max(0.0, r.tpoopearly - t)
         elif self.k >= self.N:
             outcome, reward = "timeout", reward - r.R_timeout
         return self._obs(), float(reward), outcome is not None, False, self._info(outcome)
