@@ -7,7 +7,7 @@ from dataclasses import dataclass
 class EnvConfig:
     dt_policy: float = 1.0
     dt_sub: float = 0.05
-    t_max: float = 300.0
+    t_max: float = 360.0
     q_max: float = 6.0
     total_water: float = 250.0
     bloom_g: float = 50.0
@@ -35,7 +35,7 @@ class RewardConfig:
     w_switch: float = 0.2            # per effective pump on/off toggle
     w_smooth: float = 0.02           # per g/s change in q_ref
     w_holdup: float = 0.002
-    w_clog: float = 0.02
+    w_clog: float = 0.2
     clog_norm_max: float = 7.0       # max (R-R0)/R0 given R_max_frac=8
     R_done: float = 20.0
     tpoopearly: float = 180.0            

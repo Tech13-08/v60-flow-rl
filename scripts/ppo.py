@@ -484,7 +484,7 @@ poopeps = 0.2
 npoop = 10 
 agent = PPOPoopAgent(trainpoop.observation_space.shape[0], trainpoop.action_space.shape[0], pi_lr, vf_lr, entropy_weight, value_epochs, poopk, poopeps, poopm, poopmode, poopbeta, pooptarg)
 result = agent.train(trainpoop, seed, gamma, max_episodes, max_episode_steps, goal_mean_100_reward, pooptotal, npoop, poopfull, poopnorm, poopeval, pooprollout, pooplam)
-poopname = "ppo_" + nesa + "_seed" + str(seed) + "_" + str(poopctrl)
+poopname = "mlpclog_" + nesa + "_seed" + str(seed) + "_" + str(poopctrl)
 np.save(poopname + ".npy", result)
 agent.save_checkpoint(poopname)
 

@@ -218,7 +218,7 @@ class PPOPoopAgent():
                 popstar = poopoo + 1
 
         lef = len(pairspo)
-        val = 300
+        val = 360
         statespos = torch.zeros(lef, val, 18)
         actidns = torch.zeros(lef, val, 1)
         old = torch.zeros(lef, val)
@@ -492,7 +492,7 @@ gamma = .995
 entropy_weight = 0 
 value_epochs = 5
 max_episodes = 4000
-max_episode_steps = 300  # you could set your own time limit
+max_episode_steps = 360  # you could set your own time limit
 goal_mean_100_reward = None # that's Gym specific
 seed = int(sys.argv[1])
 nesa = sys.argv[2]
@@ -512,7 +512,7 @@ elif nesa == "reuse":
     poopmode = "clip"
     poopk = 50
 
-pooptotal = 30000
+pooptotal = 1000000
 pooprollout = 2048
 pooplam = 0.96 
 poopm = 64
@@ -520,7 +520,7 @@ poopeps = 0.2
 npoop = 10 
 agent = PPOPoopAgent(trainpoop.observation_space.shape[0], trainpoop.action_space.shape[0], pi_lr, vf_lr, entropy_weight, value_epochs, poopk, poopeps, poopm, poopmode, poopbeta, pooptarg)
 result = agent.train(trainpoop, seed, gamma, max_episodes, max_episode_steps, goal_mean_100_reward, pooptotal, npoop, poopfull, poopnorm, poopeval, pooprollout, pooplam)
-poopname = "ppo_" + nesa + "_seed" + str(seed) + "_" + str(poopctrl)
+poopname = "lstm6min_" + nesa + "_seed" + str(seed) + "_" + str(poopctrl)
 np.save(poopname + ".npy", result)
 agent.save_checkpoint(poopname)
 
