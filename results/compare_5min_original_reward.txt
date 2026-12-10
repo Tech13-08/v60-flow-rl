@@ -1,0 +1,24 @@
+150 fixed episodes (seeds 20000 to 20149 ), same for every policy
+30 of them are impossible (no policy here finishes them)
+
+policy | seeds | return all | return possible | success all % | success possible % | brew time s | guard trips | smoothness | peak clog R/R0
+MLP (full) | 2 | -33.2 +- 0.1 | -5.4 +- 0.4 | 77.0 +- 1.0 | 96.2 +- 1.2 | 210 +- 5 | 0.03 | 0.11 | 2.2
+LSTM (full) | 3 | -34.9 +- 0.4 | -7.5 +- 1.3 | 77.3 +- 1.9 | 96.7 +- 2.4 | 198 +- 6 | 0.21 | 0.24 | 2.36
+LSTM (none) | 3 | -35.5 +- 0.1 | -6.3 +- 0.1 | 80.0 +- 0.0 | 100.0 +- 0.0 | 186 +- 2 | 0.67 | 0.14 | 2.68
+MLP clog-rew | 3 | -34.5 +- 2.4 | -5.2 +- 3.1 | 79.8 +- 0.3 | 99.7 +- 0.4 | 194 +- 9 | 0.69 | 0.13 | 2.62
+LSTM clog-rew | 3 | -33.7 +- 0.5 | -7.5 +- 0.6 | 76.0 +- 0.5 | 95.0 +- 0.7 | 208 +- 8 | 0.0 | 0.14 | 2.14
+PI60 (full) | 1 | -34.8 | -6.4 | 80.0 | 100.0 | 190 | 0.01 | 0.06 | 2.58
+PI30 (full) | 1 | -34.3 | -7.7 | 76.7 | 95.8 | 198 | 0.01 | 0.07 | 2.29
+PI60 (none) | 1 | -34.1 | -5.7 | 80.0 | 100.0 | 188 | 0.01 | 0.06 | 2.57
+const 3.5 (full) | 1 | -35.5 | -6.3 | 79.3 | 99.2 | 194 | 0.6 | 0.0 | 2.75
+
+success % by grind (all episodes): policy | 400-550 | 550-700 | 700-850 | 850-1000 um
+MLP (full) | 12 | 80 | 97 | 100
+LSTM (full) | 14 | 80 | 97 | 100
+LSTM (none) | 21 | 85 | 97 | 100
+MLP clog-rew | 20 | 85 | 97 | 100
+LSTM clog-rew | 11 | 77 | 97 | 100
+PI60 (full) | 21 | 85 | 97 | 100
+PI30 (full) | 14 | 78 | 97 | 100
+PI60 (none) | 21 | 85 | 97 | 100
+const 3.5 (full) | 17 | 85 | 97 | 100
