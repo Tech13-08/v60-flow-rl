@@ -1,0 +1,4 @@
+saved probe_data.npz: 22157 steps from 100 episodes models/lstm_clip_seed1_full full
+clog sensors, lstm memory, memory and sensors [0.3440345463041983, 0.4093533841057654, 0.46126912741334336]
+grind sensors, lstm memory, memory and sensors [0.5097677753266162, 0.5925367017427428, 0.6002906066783904]
+saved figures/fig_probe.png
