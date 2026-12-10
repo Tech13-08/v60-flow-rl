@@ -1,5 +1,7 @@
 # V60 Flow RL
 
+Note: This project was AI-assisted.
+
 A Gymnasium simulation and reinforcement-learning project for controlling a V60-style pour-over brew.
 The goal is to learn a flow policy that adapts to changes in grind, bed resistance, pump behavior, and reservoir conditions while a lower-level controller handles pump execution.
 
