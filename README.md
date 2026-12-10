@@ -63,55 +63,27 @@ The protocol is inspired primarily by James Hoffmann's 1-Cup V60 technique, espe
 The five-stage implementation is a project adaptation of pulse-pouring ideas rather than a claim to reproduce a published recipe exactly.
 The 4:6 method is also a conceptual influence on staged pours, but it is not included as a direct claimed source or exact implementation.
 
-## Planned RL model
+## Implemented RL model
 
-The first RL implementation should be **recurrent PPO**:
+The RL implementation is hand-rolled PyTorch PPO (no RL library), in `scripts/ppo.py` (MLP core, memoryless) and `scripts/ppo_lstm.py` (LSTM core, recurrent), with `scripts/probe_collect.py` and `scripts/probe.py` for the memory probe. The policy observes measured brew state only and chooses a target flow rate once per second; the inner pump controller and safety guard handle lower-level correction. PI and constant-flow controllers are the classical baselines.
 
-- actor and critic based on an MLP plus an LSTM or GRU;
-- one continuous Gaussian or squashed-Gaussian action for target flow;
-- recurrent hidden state acting as an inferred latent state for hidden episode parameters;
-- episode reset of recurrent state;
-- sequences kept with their hidden-state boundaries during rollout and optimization;
-- measured observations only for the actor;
-- privileged environment diagnostics optionally available to the critic during training through an asymmetric actor-critic setup.
+Training scripts take positional seed, PPO mode, and flow_ctrl arguments. For example, this trains LSTM seed 0 in clip mode with the full inner controller, matching the reported configuration:
 
-LSTM is the primary intended memory model because its separate cell state is useful for preserving slow context across bloom and clog stages.
-GRU should be treated as a drop-in ablation candidate because it has fewer parameters and may train faster if it captures the same latent behavior.
-Recurrent SAC or frame-stacked SAC/TD3 may be used as later benchmarks once the environment and reward shaping are validated.
+```
+uv run python scripts/ppo_lstm.py 0 clip full
+```
 
-An asymmetric actor-critic should be tested after a plain measurement-only PPO baseline:
+Reported runs: 1M steps, rollout length 2048, discount 0.995, GAE lambda 0.96, PPO clip epsilon 0.2, 10 epochs per batch. Policies were trained under both the original clog weight (w_clog = 0.02) and a strengthened one (w_clog = 0.2).
 
-- the critic may receive hidden or privileged state during training;
-- the actor must still use only measured observations;
-- deployment therefore has no privileged-state dependency;
-- the critic may improve value estimates and sample efficiency if it does not overfit to features the actor cannot infer.
+## Results summary
 
-The RL policy should supervise the PI/pump control chain rather than replacing it.
-For a supervised flow target \(q_{\text{target}}\), the existing pump controller can provide feedforward and correction before the plant receives a motor command.
+With the strengthened clog penalty, the LSTM policy clogged about 50% less than PI under agitation clogs and 40% less under head clogs at a 6-minute limit, where both finished 100% of those tests. On a 100-brew random mix it finished 95% of the possible episodes versus 100% for PI, with clogging 1.24 versus 1.72 and a slightly longer brew time. A linear probe showed LSTM memory encodes hidden clog and grind state better than raw sensors (combined R-squared 0.46 for clog level, 0.60 for grind), although the memoryless MLP prevented clogs about as well. Full method and results are in the final report.
 
-The PPO reward should use the existing environment rewards, with success for completing the brew and penalties for:
+## Known gaps
 
-- episode time and late pouring;
-- guard trips and pump switching;
-- abrupt flow changes;
-- excess hold-up;
-- bed clogging;
-- faults and overflow.
-
-A history window or recurrent policy should improve adaptation compared with a stateless policy.
-
-## Still to implement
-
-- A real training entry point and PPO configuration.
-- Recurrent rollout collection with correct episode and sequence state handling.
-- PPO training dependencies and reproducible training defaults.
-- Training and checkpoint scripts.
-- Learned policy comparison against constant-flow and PI baselines.
-- Quantitative metrics for success rate, completion time, guard trips, hold-up, pump toggles, and flow smoothness.
-- A trained-policy option in the Pygame viewer.
-- Hyperparameter sweeps and domain-randomization curricula.
-- Optional model-based or latent-state experiments only if recurrent PPO is insufficient.
-- Hardware integration is not yet implemented.
+- The fixed-episode evaluator, result data, and figure-generation scripts are not yet committed, so reported results cannot yet be regenerated end to end from this repository.
+- Model checkpoints are intentionally not committed.
+- Hardware integration is not implemented.
 
 ## Requirements
 
