@@ -83,7 +83,6 @@ With the strengthened clog penalty, the LSTM policy clogged about 50% less than 
 
 ## Known gaps
 
-- The fixed-episode evaluator, result data, and figure-generation scripts are not yet committed, so reported results cannot yet be regenerated end to end from this repository.
 - Model checkpoints are intentionally not committed.
 - Hardware integration is not implemented.
 
